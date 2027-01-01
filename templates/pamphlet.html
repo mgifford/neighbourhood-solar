@@ -8,6 +8,7 @@
     :root {
       --green: #255c3b;
       --gold:  #e3b23c;
+      --gold-bright: #f4cd55; /* meets 4.5:1 on --green for small text */
       --text:  #1d241f;
       --muted: #4f5b52;
       --bg:    #fbfaf4;
@@ -84,7 +85,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--gold);
+      color: var(--gold-bright);
       margin-bottom: 0.25rem;
     }
     .front .header h1 {
@@ -225,10 +226,12 @@
 </head>
 <body>
 
-<div class="instructions">
+<header class="instructions">
   Print both pages → cut down the dashed line → fold in half lengthwise → drop in mailboxes.<br>
   <strong>Print settings: Letter, Portrait, Margins: None.</strong>
-</div>
+</header>
+
+<main>
 
 {# ═══════════════════════════════════════════ PAGE 1 — FRONT SIDES ══ #}
 <div class="page">
@@ -407,6 +410,8 @@
   </div>
 
 </div>
+
+</main>
 
 </body>
 </html>
