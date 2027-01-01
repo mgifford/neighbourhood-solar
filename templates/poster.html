@@ -8,10 +8,20 @@
     :root {
       --green: #255c3b;
       --gold:  #e3b23c;
+      --gold-bright: #f4cd55; /* meets 4.5:1 on --green for small text */
       --text:  #1d241f;
       --muted: #4f5b52;
       --bg:    #fbfaf4;
       --line:  #d8d5c8;
+    }
+
+    /* Screen-reader-only (visible to assistive tech, not on screen/print) */
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0);
+      white-space: nowrap; border: 0;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,7 +67,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--gold);
+      color: var(--gold-bright);
       margin-bottom: 0.5rem;
     }
     .header h1 {
@@ -129,7 +139,7 @@
     }
     .cta-text .fine {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: var(--text);
       margin-top: 0.45rem;
     }
     .qr-code {
@@ -187,12 +197,12 @@
 </head>
 <body>
 
-<div class="instructions">
+<header class="instructions">
   Print → post on a community board, storefront window, or utility pole (check local bylaws first).<br>
   <strong>Print settings: Letter, Portrait, Margins: None.</strong>
-</div>
+</header>
 
-<div class="page">
+<main class="page">
 
   <div class="header">
     <p class="eyebrow">{{ location.city }} — resident-led, no commission</p>
@@ -200,6 +210,7 @@
     <p>{{ pamphlet.poster.subheadline | default("Neighbours on this street are looking into solar panels, battery backup, and heat pumps — together.") }}</p>
   </div>
 
+  <h2 class="visually-hidden">What people are worried about</h2>
   <div class="worries">
     {% set worries = pamphlet.worries | default([
       {"icon": "⚡", "heading": "Power outages",            "body": "Solar alone does not power a home in an outage. With the right battery and equipment, you can add quiet backup — no gas, no fumes."},
@@ -239,7 +250,7 @@
 
   <p class="footer-line"><strong>{{ site.short_title }}</strong> — a neighbour-to-neighbour initiative. Not a commercial effort.</p>
 
-</div>
+</main>
 
 </body>
 </html>
